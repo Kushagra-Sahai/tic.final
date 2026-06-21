@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travel Info Center | Driver Panel</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body class="page-shell">
+    <div class="backdrop"></div>
+    <header class="hero compact-hero">
+      <div class="hero-copy">
+        <div class="brand-lockup">
+          <img class="brand-logo" src="/assets/company-logo.jpeg" alt="Travel Info Center logo" />
+          <div class="brand-meta">
+            <p class="brand-name">Travel Info Center</p>
+            <p class="brand-location">Varanasi</p>
+          </div>
+        </div>
+        <h1>Driver duty submission</h1>
+        <p class="lead">
+          Opened only from the secure WhatsApp link. Duty slip and admin areas are
+          restricted, while driver meter readings, location, and dashboard captures
+          are submitted here.
+        </p>
+      </div>
+      <nav class="nav-links">
+        <span class="nav-link active">Driver Panel</span>
+      </nav>
+    </header>
+
+    <main class="content-stack">
+      <section id="driver-alert" class="status-banner info">
+        Load a valid duty slip link to continue.
+      </section>
+
+      <section>
+        <article class="card">
+          <div class="section-heading">
+            <p class="section-tag">Booking Details</p>
+            <h2>Duty Slip Data</h2>
+          </div>
+
+          <form id="driver-form" class="form-grid">
+            <label>
+              Guest Name
+              <input id="guestName" type="text" readonly />
+            </label>
+            <label>
+              Guest Mobile
+              <input id="guestMobile" type="text" readonly />
+            </label>
+            <label>
+              Duty Slip Number
+              <input id="slipNo" type="text" readonly />
+            </label>
+            <label>
+              Car Number
+              <input id="carNumber" type="text" readonly />
+            </label>
+            <label>
+              Driver Name
+              <input id="driverName" type="text" readonly />
+            </label>
+            <label>
+              Duty Start Date
+              <input id="dutyDate" type="text" readonly />
+            </label>
+            <label>
+              Start Time
+              <input id="startTime" type="text" readonly />
+            </label>
+            <label class="full-width">
+              Reporting Place
+              <input id="reportingPlace" type="text" readonly />
+            </label>
+
+            <section class="full-width submission-step capture-card" id="opening-card">
+              <div class="step-heading">
+                <p class="section-tag">Step 1</p>
+                <h3>Opening Details</h3>
+                <p class="help-text">
+                  Enter the opening meter, capture the dashboard image just below, then save both together.
+                </p>
+              </div>
+
+              <div class="step-grid single-field">
+                <label>
+                  Start Meter
+                  <input id="startMeter" type="number" min="0" step="0.1" />
+                </label>
+              </div>
+
+              <div class="step-stack">
+                <div class="step-camera">
+                  <h4 class="detail-section-title">Live Camera</h4>
+                  <div class="camera-shell">
+                    <video id="opening-camera-feed" autoplay playsinline muted></video>
+                  </div>
+                </div>
+                <button type="button" id="capture-opening" class="primary-button">
+                  Capture Opening Dashboard
+                </button>
+                <img id="opening-preview" class="capture-preview" alt="Opening dashboard preview" />
+                <p id="opening-meta" class="capture-meta">Not captured yet.</p>
+                <button type="button" id="save-opening" class="ghost-button">
+                  Save Opening Details
+                </button>
+              </div>
+            </section>
+
+            <section class="full-width submission-step capture-card" id="closing-card">
+              <div class="step-heading">
+                <p class="section-tag">Step 2</p>
+                <h3>Closing Details</h3>
+                <p class="help-text">
+                  When the duty ends, fill the closing details, capture the dashboard image, and submit both together.
+                </p>
+              </div>
+
+              <div class="step-grid">
+                <label>
+                  Duty Close Date
+                  <input id="closeDate" type="date" />
+                </label>
+                <label>
+                  Close Time
+                  <input id="closeTime" type="time" />
+                </label>
+                <label>
+                  Close Meter
+                  <input id="closeMeter" type="number" min="0" step="0.1" />
+                </label>
+              </div>
+
+              <div class="step-stack">
+                <div class="step-camera">
+                  <h4 class="detail-section-title">Live Camera</h4>
+                  <div class="camera-shell">
+                    <video id="closing-camera-feed" autoplay playsinline muted></video>
+                  </div>
+                </div>
+                <button type="button" id="capture-closing" class="ghost-button">
+                  Capture Closing Dashboard
+                </button>
+                <img id="closing-preview" class="capture-preview" alt="Closing dashboard preview" />
+                <p id="closing-meta" class="capture-meta">Not captured yet.</p>
+                <button type="submit" id="submit-duty" class="primary-button">
+                  Submit Closing Details
+                </button>
+              </div>
+            </section>
+
+            <p id="driver-progress" class="help-text full-width">
+              Save the opening details first. You can open the same secure link later and add the
+              closing details when the duty ends.
+            </p>
+
+            <div class="full-width location-panel">
+              <div>
+                <h3>Location Status</h3>
+                <p id="location-status" class="help-text">
+                  Location will be fetched for watermarking and final submission.
+                </p>
+              </div>
+              <button type="button" id="refresh-location" class="ghost-button inline-button">
+                Refresh GPS
+              </button>
+            </div>
+          </form>
+        </article>
+      </section>
+
+      <section class="card">
+        <div class="section-heading">
+          <p class="section-tag">Camera Status</p>
+          <h2>Capture Guidance</h2>
+        </div>
+        <p id="camera-status" class="help-text">
+          Allow camera access to capture the dashboard images.
+        </p>
+      </section>
+    </main>
+
+    <script src="/js/driver.js?v=20260419-1"></script>
+  </body>
+</html>

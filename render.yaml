@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: tic-duty-slip
+    env: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py

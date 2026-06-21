@@ -1,0 +1,7 @@
+{
+  "scripts": {
+    "backend": "python backend/app.py",
+    "frontend": "node frontend/dev-server.mjs",
+    "sync-public": "node frontend/sync-public.mjs"
+  }
+}

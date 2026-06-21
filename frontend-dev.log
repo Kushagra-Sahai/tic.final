@@ -1,0 +1,6 @@
+
+> frontend
+> node frontend/dev-server.mjs
+
+Frontend: http://127.0.0.1:5173
+Backend proxy: http://127.0.0.1:3000

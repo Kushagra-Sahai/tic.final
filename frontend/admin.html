@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travel Info Center | Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body class="page-shell">
+    <div class="backdrop"></div>
+    <header class="hero compact-hero panel-hero">
+      <div class="hero-copy">
+        <div class="brand-lockup">
+          <img class="brand-logo" src="/assets/company-logo.jpeg" alt="Travel Info Center logo" />
+          <div class="brand-meta">
+            <p class="brand-name">Travel Info Center</p>
+            <p class="brand-location">Varanasi</p>
+          </div>
+        </div>
+        <h1>Duty slip monitoring dashboard</h1>
+        <p class="lead">
+          Search by duty slip number, filter by date, preview watermarked images,
+          and open the captured location directly in Google Maps.
+        </p>
+      </div>
+      <nav class="nav-links panel-nav">
+        <a class="nav-link" href="/">Owner Panel</a>
+        <a class="nav-link active" href="/admin.html">Admin Dashboard</a>
+        <a class="nav-link" href="/employees.html">User Panel</a>
+        <button id="logout-button" class="ghost-button" type="button">Logout</button>
+      </nav>
+    </header>
+
+    <main class="content-stack">
+      <section class="grid-two">
+        <article class="card">
+          <div class="section-heading">
+            <p class="section-tag">Car Registry</p>
+            <h2>Add Or Update Cars</h2>
+          </div>
+          <div id="car-status" class="status-banner info">
+            Add a car record here. Owner duty slips will auto-fill driver details from this list.
+          </div>
+          <form id="car-form" class="form-grid">
+            <label>
+              Car Number
+              <input
+                id="car-number"
+                type="text"
+                name="car_number"
+                placeholder="UP65AB1234"
+                required
+              />
+            </label>
+            <label>
+              Driver Name
+              <input
+                id="car-driver-name"
+                type="text"
+                name="driver_name"
+                placeholder="Assigned driver"
+                required
+              />
+            </label>
+            <label class="full-width">
+              Driver Phone Number
+              <input
+                id="car-phone"
+                type="tel"
+                name="phone"
+                placeholder="10-digit Indian number, +91 added automatically"
+                required
+              />
+            </label>
+            <div class="full-width button-row">
+              <button id="save-car-button" type="submit" class="primary-button">Add Car</button>
+              <button id="cancel-car-edit" type="button" class="ghost-button" hidden>
+                Cancel Edit
+              </button>
+            </div>
+          </form>
+        </article>
+
+        <article class="card">
+          <div class="section-heading row-space">
+            <div>
+              <p class="section-tag">Current Cars</p>
+              <h2>Registered Fleet</h2>
+            </div>
+            <span id="car-count" class="chip pending">0 Cars</span>
+          </div>
+          <div id="car-list" class="dashboard-grid compact-grid"></div>
+        </article>
+      </section>
+
+      <section class="card">
+        <div class="section-heading row-space">
+          <div>
+            <p class="section-tag">Export</p>
+            <h2>Filters And Downloads</h2>
+          </div>
+          <div class="export-controls" data-export-controls></div>
+        </div>
+        <form id="filter-form" class="filters-row">
+          <label>
+            Search Slip Number
+            <input id="filter-slip" type="text" placeholder="TIC-1001" />
+          </label>
+          <label>
+            Filter By Date
+            <input id="filter-date" type="date" />
+          </label>
+          <div class="button-row align-end">
+            <button type="submit" class="primary-button">Apply Filters</button>
+            <button type="button" id="reset-filters" class="ghost-button">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="metrics-grid">
+        <article class="metric-card">
+          <span>Total Slips</span>
+          <strong id="total-count">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Submitted</span>
+          <strong id="submitted-count">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Pending</span>
+          <strong id="pending-count">0</strong>
+        </article>
+      </section>
+
+      <section class="card">
+        <div class="section-heading">
+          <p class="section-tag">Live Data</p>
+          <h2>Submission Records</h2>
+        </div>
+        <div id="dashboard-grid" class="dashboard-grid"></div>
+      </section>
+    </main>
+
+    <div id="image-modal" class="modal hidden">
+      <button id="close-modal" class="modal-close" type="button">Close</button>
+      <img id="modal-image" class="modal-image" alt="Enlarged dashboard preview" />
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/downloads.js"></script>
+    <script src="/js/admin.js"></script>
+  </body>
+</html>

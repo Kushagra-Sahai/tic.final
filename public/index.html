@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travel Info Center | Duty Slip Panel</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body class="page-shell">
+    <div class="backdrop"></div>
+    <header class="hero panel-hero">
+      <div class="hero-copy">
+        <div class="brand-lockup">
+          <img class="brand-logo" src="/assets/company-logo.jpeg" alt="Travel Info Center logo" />
+          <div class="brand-meta">
+            <p class="brand-name">Travel Info Center</p>
+            <p class="brand-location">Varanasi</p>
+          </div>
+        </div>
+        <h1 id="panel-heading">Duty slip management with WhatsApp handoff</h1>
+        <p class="lead">
+          Create a duty slip, send the booking details directly to the driver on
+          WhatsApp, and track submissions from one dashboard.
+        </p>
+      </div>
+      <nav class="nav-links panel-nav">
+        <a id="main-panel-link" class="nav-link active" href="/">Duty Slip Panel</a>
+        <a id="admin-dashboard-link" class="nav-link" href="/admin.html" hidden>Admin Dashboard</a>
+        <a id="employee-panel-link" class="nav-link" href="/employees.html" hidden>User Panel</a>
+        <button id="logout-button" class="ghost-button" type="button">Logout</button>
+      </nav>
+    </header>
+
+    <main class="content-stack">
+      <section class="grid-two">
+        <article class="card">
+          <div class="section-heading">
+            <p class="section-tag">Duty Slip Form</p>
+            <h2>Create Duty Slip</h2>
+          </div>
+
+          <form id="owner-form" class="form-grid">
+            <label>
+              Car Number
+              <select id="carNumber" name="carNumber" required>
+                <option value="">Select car number</option>
+              </select>
+              <span class="field-note">Choose a registered car to auto-fill the assigned driver.</span>
+            </label>
+            <label>
+              Driver Name
+              <input
+                id="driverName"
+                type="text"
+                name="driverName"
+                placeholder="Auto-filled from selected car"
+                readonly
+              />
+            </label>
+            <label>
+              Driver Phone Number
+              <input
+                id="driverPhoneNumber"
+                type="tel"
+                name="driverPhoneNumber"
+                placeholder="Auto-filled from selected car"
+                readonly
+              />
+            </label>
+            <label>
+              Guest Name
+              <input type="text" name="guestName" placeholder="Guest full name" required />
+            </label>
+            <label>
+              Guest Mobile Number
+              <input
+                type="tel"
+                name="guestMobile"
+                placeholder="10-digit Indian number, +91 added automatically"
+                required
+              />
+            </label>
+            <label>
+              Duty Slip Number
+              <input
+                id="slipNo"
+                type="text"
+                name="slipNo"
+                placeholder="Auto-filled, still editable"
+                required
+              />
+              <span class="field-note">Auto-filled by the system, but you can edit it.</span>
+            </label>
+            <label>
+              Duty Start Date
+              <input type="date" name="dutyDate" required />
+            </label>
+            <label>
+              Start Time
+              <input type="time" name="startTime" required />
+            </label>
+            <label class="full-width">
+              Reporting Place
+              <input
+                type="text"
+                name="reportingPlace"
+                placeholder="Airport, hotel, pickup point"
+                required
+              />
+            </label>
+
+            <div class="full-width button-row">
+              <button type="submit" class="primary-button">Send To Driver</button>
+              <button type="reset" class="ghost-button">Clear</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="card accent-card">
+          <div class="section-heading">
+            <p class="section-tag">WhatsApp Flow</p>
+            <h2>Driver Message Preview</h2>
+          </div>
+
+          <p class="help-text">
+            The WhatsApp message always goes to the driver phone number linked with the
+            selected car record, never to the guest mobile number.
+          </p>
+
+          <div id="owner-status" class="status-banner info">
+            Fill the form, then click <strong>Send To Driver</strong>.
+          </div>
+
+          <div class="info-block">
+            <h3>Generated Driver Link</h3>
+            <a id="driver-link-preview" class="inline-link" href="#" target="_blank" rel="noreferrer">
+              Not generated yet
+            </a>
+          </div>
+
+          <div class="info-block">
+            <h3>Message</h3>
+            <pre id="message-preview" class="message-preview">
+No WhatsApp message generated yet.
+            </pre>
+          </div>
+        </article>
+      </section>
+
+      <section class="card">
+        <div class="section-heading row-space">
+          <div>
+            <p class="section-tag">Quick Monitor</p>
+            <h2>Recent Duty Slips</h2>
+          </div>
+          <div id="quick-monitor-admin-actions" class="export-controls" data-export-controls></div>
+        </div>
+        <div id="recent-slip-list" class="dashboard-grid compact-grid"></div>
+      </section>
+    </main>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/downloads.js"></script>
+    <script src="/js/owner.js"></script>
+  </body>
+</html>

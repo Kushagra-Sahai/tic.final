@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travel Info Center | Secure Login</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body class="page-shell">
+    <div class="backdrop"></div>
+    <header class="hero compact-hero">
+      <div class="hero-copy">
+        <div class="brand-lockup">
+          <img class="brand-logo" src="/assets/company-logo.jpeg" alt="Travel Info Center logo" />
+          <div class="brand-meta">
+            <p class="brand-name">Travel Info Center</p>
+            <p class="brand-location">Varanasi</p>
+          </div>
+        </div>
+        <h1>Secure login required</h1>
+        <p class="lead">
+          Protected pages require login. Users can sign in with their
+          username and password to use the shared duty slip panel.
+          Drivers should only use the duty link sent on WhatsApp.
+        </p>
+      </div>
+    </header>
+
+    <main class="content-stack">
+      <section class="card login-card">
+        <div class="section-heading">
+          <p class="section-tag">Secure Access</p>
+          <h2>Admin / User Sign In</h2>
+        </div>
+
+        <div id="login-status" class="status-banner login-status-banner info">
+          Sign in with your admin credentials or a User account password.
+          User accounts can use the duty slip panel, but not the admin pages.
+        </div>
+
+        <form id="login-form" class="form-grid">
+          <label class="full-width">
+            Username
+            <input id="login-username" type="text" autocomplete="username" required />
+          </label>
+          <label class="full-width">
+            Password
+            <input
+              id="login-password"
+              type="password"
+              autocomplete="current-password"
+              required
+            />
+          </label>
+          <div class="full-width button-row">
+            <button type="submit" class="primary-button">Login</button>
+          </div>
+          <p id="login-feedback" class="login-feedback full-width" aria-live="polite">&nbsp;</p>
+        </form>
+      </section>
+    </main>
+
+    <script src="/js/login.js"></script>
+  </body>
+</html>

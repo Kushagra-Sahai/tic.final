@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travel Info Center | User Panel</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body class="page-shell">
+    <div class="backdrop"></div>
+    <header class="hero compact-hero panel-hero">
+      <div class="hero-copy">
+        <div class="brand-lockup">
+          <img class="brand-logo" src="/assets/company-logo.jpeg" alt="Travel Info Center logo" />
+          <div class="brand-meta">
+            <p class="brand-name">Travel Info Center</p>
+            <p class="brand-location">Varanasi</p>
+          </div>
+        </div>
+        <h1>User access management</h1>
+        <p class="lead">
+          Add new User logins and view, update, or reset passwords from this
+          dedicated admin-only panel.
+        </p>
+      </div>
+      <nav class="nav-links panel-nav">
+        <a class="nav-link" href="/">Owner Panel</a>
+        <a class="nav-link" href="/admin.html">Admin Dashboard</a>
+        <a class="nav-link active" href="/employees.html">User Panel</a>
+        <button id="logout-button" class="ghost-button" type="button">Logout</button>
+      </nav>
+    </header>
+
+    <main class="content-stack">
+      <section class="grid-two">
+        <article class="card">
+          <div class="section-heading">
+            <p class="section-tag">User Access</p>
+            <h2>Add Or Update Users</h2>
+          </div>
+          <div id="employee-status" class="status-banner info">
+            Only admin can add, change, and view User passwords here. Older users may
+            need one password reset before the password can be shown.
+          </div>
+          <form id="employee-form" class="form-grid" autocomplete="off">
+            <label>
+              User Name
+              <input
+                id="employee-username"
+                type="text"
+                name="employeeAccessUsername"
+                placeholder="Kamal Kishor"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                readonly
+                required
+              />
+            </label>
+            <label class="full-width">
+              Password
+              <input
+                id="employee-password"
+                type="password"
+                name="employeeAccessPassword"
+                placeholder="Set a password for this User"
+                autocomplete="new-password"
+                autocapitalize="off"
+                spellcheck="false"
+                readonly
+                required
+              />
+            </label>
+            <div class="full-width button-row">
+              <button id="save-employee-button" type="submit" class="primary-button">
+                Add User
+              </button>
+              <button id="cancel-employee-edit" type="button" class="ghost-button" hidden>
+                Cancel Edit
+              </button>
+            </div>
+          </form>
+        </article>
+
+        <article class="card">
+          <div class="section-heading row-space">
+            <div>
+              <p class="section-tag">Current Users</p>
+              <h2>User Access List</h2>
+            </div>
+            <span id="employee-count" class="chip pending">0 Users</span>
+          </div>
+          <div id="employee-list" class="dashboard-grid compact-grid"></div>
+        </article>
+      </section>
+
+      <section class="card">
+        <div class="section-heading row-space">
+          <div>
+            <p class="section-tag">Export</p>
+            <h2>Downloads</h2>
+          </div>
+          <div class="export-controls" data-export-controls></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/downloads.js"></script>
+    <script src="/js/employees.js"></script>
+  </body>
+</html>
